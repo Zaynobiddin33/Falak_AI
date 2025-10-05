@@ -1,0 +1,57 @@
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Uzbexposure</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="{%static 'base.css' %}">
+    <link rel="stylesheet" href="{%static 'style.css'%}">
+    <link rel="icon" href="{%static 'media/uzb.jpg' %}" type="image/png">
+    <meta name="description" content="Explore the uzbek culture, life, history, art, architecture. ">
+    <meta name="keywords" content="uzbexposure, uzbexposure com, uzbek, exposure, uzbek life, art, culture, nature, uzbek history, uzbekistan, uzbek tourism">
+    {%block css%}
+
+    {%endblock%}
+    <meta name="keywords">
+  </head>
+  <body style="width: 100vw;">
+    <style>
+      .main-btn {
+display: flex;
+ background-image: linear-gradient(to right, #C33764 0%, #1D2671  51%, #C33764  100%);
+ padding: 10px;
+ margin-top: 12px;
+ margin-left: 10px;
+ text-align: center;
+ transition: 0.5s;
+ background-size: 200% auto;
+ color: white;            
+ border-radius: 10px;
+ justify-content: center;
+ align-items: center;
+ height: 30px;
+ text-decoration: none;
+ width: 100px;
+}
+
+.main-btn:hover {
+ background-position: right center; /* change the direction of the change here */
+ color: #fff;
+ text-decoration: none;
+}
+
+  </style>
+
+    {%block content%}
+    {%endblock%}
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbarLinks = document.getElementById('navbar-links');
+  
+        mobileMenu.addEventListener('click', () => {
+          navbarLinks.classList.toggle('active');
+        });
+      </script>
+    </body>
+    </html>

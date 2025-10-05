@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Upload Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0c2a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #8b5cf6;
+    }
+
+    .btn-primary {
+      background-color: #8b5cf6;
+      color: white;
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #6d28d9;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 100px 80px;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .upload-box {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      border: 2px dashed rgba(255, 255, 255, 0.1);
+      transition: border 0.3s ease;
+    }
+
+    .upload-box:hover {
+      border-color: #8b5cf6;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-label {
+      display: inline-block;
+      background-color: #8b5cf6;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background-color 0.3s;
+    }
+
+    .upload-label:hover {
+      background-color: #6d28d9;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #aaa;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Clarity</h1>
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="btn-primary">Get Started</button>
+  </header>
+
+  <section class="hero">
+   <form method="post" enctype="multipart/form-data">
+    {%csrf_token%}
+     <div class="hero-text">
+      <h1>Upload Your Data</h1>
+      <p>Our system allows you to easily upload, process, and analyze your files in a safe and efficient environment. Fast, modern, and reliable — experience the future of data handling today.</p>
+
+      <div class="upload-box" id="upload-box">
+        <h3>Select a file to upload</h3>
+        <label name = "file" for="fileInput" class="upload-label">Choose File</label>
+        <input name="file" type="file" id="fileInput" accept=".csv">
+        <p id="fileName" style="margin-top: 15px; color: #94a3b8;"></p>
+        <button type="submit">upload</button>
+      </div>
+   </form>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://cdn.pixabay.com/photo/2021/07/26/10/17/artificial-intelligence-6493682_1280.png" alt="AI Upload" width="450">
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Clarity | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) {
+        fileName.textContent = `Selected file: ${e.target.files[0].name}`;
+      } else {
+        fileName.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>
