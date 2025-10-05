@@ -1,3 +1,4 @@
+{%load static%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +58,7 @@
 
     .hero {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       padding: 100px 80px;
     }
@@ -117,21 +118,24 @@
       font-size: 0.9rem;
       border-top: 1px solid rgba(255, 255, 255, 0.05);
     }
+    .upload-btn{
+    margin-top: 20px;
+    position: relative;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #00f5a0, #00d9f5);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 255, 200, 0.3);`
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Clarity</h1>
-    <nav>
-      <a href="#" class="active">Home</a>
-      <a href="#">About</a>
-      <a href="#">Services</a>
-      <a href="#">Portfolio</a>
-      <a href="#">Contact</a>
-    </nav>
-    <button class="btn-primary">Get Started</button>
-  </header>
-
   <section class="hero">
    <form method="post" enctype="multipart/form-data">
     {%csrf_token%}
@@ -144,14 +148,14 @@
         <label name = "file" for="fileInput" class="upload-label">Choose File</label>
         <input name="file" type="file" id="fileInput" accept=".csv">
         <p id="fileName" style="margin-top: 15px; color: #94a3b8;"></p>
-        <button type="submit">upload</button>
-      </div>
+        <button type="submit" class="upload-btn">Upload</button>
+    </div>
    </form>
     </div>
 
-    <div class="hero-image">
-      <img src="https://cdn.pixabay.com/photo/2021/07/26/10/17/artificial-intelligence-6493682_1280.png" alt="AI Upload" width="450">
-    </div>
+    <!-- <div class="hero-image">
+      <img src="{%static 'star.png'%}" alt="AI Upload" width="450">
+    </div> -->
   </section>
 
   <footer>
